@@ -3,6 +3,10 @@
 // file to /output and writes /output/dossier.json with the vendored
 // make.fun library. Run it twice and the bytes must match.
 //
+// Anchor: drand quicknet round 34426099, quoted before the first write
+// of this entrypoint (see README). The anchor only timestamps the work;
+// it never enters the dossier bytes, so the output stays deterministic.
+//
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -26,7 +30,9 @@ if (existsSync(join(here, 'screenshots'))) {
   });
 }
 
-// The gate's caps, from the kit's reference/gate.json.
+// The gate's caps, from the kit's reference/gate.json. These caps are
+// fixed by the competition kit; changing them would change the dossier,
+// so they are left exactly as the kit specifies.
 const caps: DossierCaps = {
   text_max_bytes: 163840,
   screenshots: { max: 4, max_bytes: 262144 },
